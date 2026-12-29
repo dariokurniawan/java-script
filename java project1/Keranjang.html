@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHOPLY - Shopping Cart</title>
+
+    <link rel="stylesheet" href="Keranjang.css">
+</head>
+     <script src="Keranjang.js"defer></script>
+<body>
+
+       <!-- NAVBAR -->
+         <header class="cart-navbar">
+
+         <div class="logo">SHOPLY</div>
+
+         <a href="Home.html" class="back-home">
+            ← Kembali Belanja
+         </a>
+
+     </header>
+
+
+    <!-- CART SECTION -->
+          <main class="cart-container">
+
+         <h1>Shopping Cart</h1>
+         <p class="cart-subtitle">
+            Periksa kembali produk pilihanmu.
+         </p>
+
+        <!-- DAFTAR PRODUK -->
+         <section class="cart-items" id="cartItems">
+
+        </section>
+
+
+        <!-- RINGKASAN -->
+            <section class="cart-summary">
+
+             <h2>Ringkasan Belanja</h2>
+
+             <div class="summary-row">
+                <span>Total Produk</span>
+                <span id="totalItems">0</span>
+             </div>
+
+            <div class="summary-row">
+                <span>Total Harga</span>
+                <span id="totalPrice">Rp 0</span>
+            </div>
+
+             <button id="checkoutButton">
+                Checkout
+             </button>
+
+         </section>
+
+     </main>
+
+</body>
+</html>
