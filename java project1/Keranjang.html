@@ -1,64 +1,82 @@
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>SHOPLY - Shopping Cart</title>
 
+    <!-- CSS -->
     <link rel="stylesheet" href="Keranjang.css">
+
 </head>
-     <script src="Keranjang.js"defer></script>
+
 <body>
 
-       <!-- NAVBAR -->
-         <header class="cart-navbar">
+    <!-- NAVBAR -->
+    <header class="cart-navbar">
 
-         <div class="logo">SHOPLY</div>
+        <div class="logo">SHOPLY<span>.</span></div>
 
-         <a href="Home.html" class="back-home">
+        <a href="Home.html" class="back-home">
             ← Kembali Belanja
-         </a>
+        </a>
 
-     </header>
+    </header>
 
 
     <!-- CART SECTION -->
-          <main class="cart-container">
+    <main class="cart-container">
 
-         <h1>Shopping Cart</h1>
-         <p class="cart-subtitle">
+        <h1>Shopping Cart</h1>
+
+        <p class="cart-subtitle">
             Periksa kembali produk pilihanmu.
-         </p>
+        </p>
+
 
         <!-- DAFTAR PRODUK -->
-         <section class="cart-items" id="cartItems">
+        <section class="cart-items" id="cartItems">
 
         </section>
 
 
         <!-- RINGKASAN -->
-            <section class="cart-summary">
+        <section class="cart-summary">
 
-             <h2>Ringkasan Belanja</h2>
-
-             <div class="summary-row">
-                <span>Total Produk</span>
-                <span id="totalItems">0</span>
-             </div>
+            <h2>Ringkasan Belanja</h2>
 
             <div class="summary-row">
-                <span>Total Harga</span>
-                <span id="totalPrice">Rp 0</span>
+
+                <span>Total Produk</span>
+
+                <span id="totalItems">0</span>
+
             </div>
 
-             <button id="checkoutButton">
+
+            <div class="summary-row">
+
+                <span>Total Harga</span>
+
+                <span id="totalPrice">Rp 0</span>
+
+            </div>
+
+
+            <button id="checkoutButton">
                 Checkout
-             </button>
+            </button>
 
-         </section>
+        </section>
 
-     </main>
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="Keranjang.js"></script>
 
 </body>
 </html>

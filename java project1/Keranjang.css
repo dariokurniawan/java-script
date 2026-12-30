@@ -166,3 +166,51 @@ body {
         width: 100%;
     }
 }
+
+
+/* NOTIFIKASI KERANJANG */
+
+.cart-message {
+    position: fixed;
+
+    top: 25px;
+    right: 25px;
+
+    background: #d6b46a;
+    color: #111;
+
+    padding: 14px 22px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    box-shadow: 0 5px 20px #00000030;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition: 0.3s;
+
+    z-index: 9999;
+}
+
+.cart-message.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.empty-cart a {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    color: #d6b46a;
+    text-decoration: none;
+    font-weight: bold;
+}

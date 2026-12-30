@@ -275,7 +275,6 @@ function displayProducts(data) {
 
 }
 
-
 /* =================================
    4. NAVBAR
 ================================= */
@@ -286,11 +285,18 @@ navLinks.forEach(function(link) {
 
     link.addEventListener("click", function(event) {
 
-        event.preventDefault();
-
         const menu = link.textContent.trim();
 
-        if (menu === "Home") {
+        if (menu.includes("Keranjang")) {
+
+            window.location.href = "Keranjang.html";
+            return;
+
+        }
+
+        event.preventDefault();
+
+        if (menu.includes("Home")) {
 
             window.scrollTo({
                 top: 0,
@@ -299,7 +305,7 @@ navLinks.forEach(function(link) {
 
         }
 
-        else if (menu === "Produk") {
+        else if (menu.includes("Produk")) {
 
             document.querySelector(".products").scrollIntoView({
                 behavior: "smooth"
@@ -307,14 +313,9 @@ navLinks.forEach(function(link) {
 
         }
 
-        else if (menu === "Keranjang") {
-          window.location.href = "Keranjang.html";
-  }
-
     });
 
 });
-
 
 /* =================================
    5. HERO BUTTON
@@ -428,10 +429,32 @@ searchInput.addEventListener("keydown", function(event) {
 
 });
 
+// ======================================
+// NOTIFIKASI KERANJANG
+// ======================================
 
-/* =================================
-   9. TAMPILKAN KERANJANG
-================================= */
+let notificationTimer;
+
+function showCartNotification() {
+
+    const notification = document.getElementById(
+        "cartNotification"
+    );
+
+    notification.classList.add("show");
+
+    clearTimeout(notificationTimer);
+
+    notificationTimer = setTimeout(function() {
+        notification.classList.remove("show");
+    }, 2000);
+
+}
+
+
+// ======================================
+// TAMBAHKAN PRODUK KE KERANJANG
+// ======================================
 
 function addToCart(id) {
 
@@ -439,7 +462,13 @@ function addToCart(id) {
         return item.id === id;
     });
 
-    let cart = JSON.parse(localStorage.getItem("shoplyCart")) || [];
+    if (!product) {
+        return;
+    }
+
+    let cart = JSON.parse(
+        localStorage.getItem("shoplyCart")
+    ) || [];
 
     const existingProduct = cart.find(function(item) {
         return item.id === id;
@@ -458,9 +487,14 @@ function addToCart(id) {
 
     }
 
-    localStorage.setItem("shoplyCart", JSON.stringify(cart));
+    localStorage.setItem(
+        "shoplyCart",
+        JSON.stringify(cart)
+    );
 
-    alert(product.name + " berhasil ditambahkan ke keranjang!");
+    updateCartCount();
+
+    showCartNotification();
 
 }
 
@@ -472,3 +506,22 @@ function addToCart(id) {
 displayProducts(products);
 
 console.log("SHOPLY berhasil dijalankan!");
+
+
+/* =================================
+  11.  UPDATE JUMLAH KERANJANG
+================================= */
+
+function updateCartCount() {
+
+    let cart = JSON.parse(localStorage.getItem("shoplyCart")) || [];
+
+    let total = 0;
+
+    cart.forEach(function(product) {
+        total += product.quantity;
+    });
+
+    document.getElementById("cartCount").textContent = total;
+}
+
